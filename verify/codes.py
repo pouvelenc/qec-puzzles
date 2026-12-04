@@ -174,3 +174,39 @@ def class_probs(A: np.ndarray, p: float, q: float | None = None) -> np.ndarray:
     b = np.arange(nv + 1)[None, :]
     w = (p ** a) * ((1 - p) ** (nh - a)) * (q ** b) * ((1 - q) ** (nv - b))
     return np.array([float((A[k].astype(float) * w).sum()) for k in range(2)])
+
+
+# ---------------------------------------------------------------- repetition code in time
+def repetition_rounds(n: int, rounds: int, flips=(), misreads=(), mid_flips=()):
+    """Simulate a bit-flip repetition code of n bits measured for `rounds` rounds.
+
+    Each round, check i is measured with an ancilla that first reads bit i (step A)
+    and then bit i+1 (step B). flips: (t, j) flips bit j just before round t;
+    mid_flips: (t, j) flips bit j between steps A and B of round t; misreads: (t, i)
+    flips the reported outcome of check i in round t. A final perfect round, computed
+    from the data, closes the experiment. Returns the set of lit detectors (t, i),
+    where detector (t, i) compares round t with round t-1 (round 0 is all zero).
+    """
+    b = np.zeros(n, dtype=np.uint8)
+    prev = np.zeros(n - 1, dtype=np.uint8)
+    lit = set()
+    for t in range(1, rounds + 2):
+        for (tt, j) in flips:
+            if tt == t:
+                b[j] ^= 1
+        if t == rounds + 1:
+            m = b[:-1] ^ b[1:]
+        else:
+            a = b[:-1].copy()                     # step A: check i reads bit i
+            for (tt, j) in mid_flips:
+                if tt == t:
+                    b[j] ^= 1
+            a ^= b[1:]                            # step B: check i reads bit i+1
+            m = a.copy()
+            for (tt, i) in misreads:
+                if tt == t:
+                    m[i] ^= 1
+        for i in np.flatnonzero(m ^ prev):
+            lit.add((t, int(i)))
+        prev = m
+    return lit

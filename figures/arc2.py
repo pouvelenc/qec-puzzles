@@ -61,7 +61,7 @@ def torus(f: Fig, L: int, x0: float, y0: float, step: float, errors=(), focus=()
 
 
 def planar(f: Fig, C: int, R: int, x0: float, y0: float, step: float, errors=(), focus=(), lit=(),
-           lit_cls="chk lit", labels=True, ink_edges=()):
+           lit_cls="chk lit", labels=True, ink_edges=(), row0=0, extra=(), dashed_extra=()):
     """Planar code: R rows of C checks; boundary edges run to the grey lines left and right."""
     X = lambda c: x0 + c * step
     Y = lambda r: y0 + r * step
@@ -75,8 +75,10 @@ def planar(f: Fig, C: int, R: int, x0: float, y0: float, step: float, errors=(),
     for r in range(R - 1):
         for c in range(C):
             segs.append((("v", r, c), (X(c), Y(r), X(c), Y(r + 1))))
+    for key in dashed_extra:                       # extra edges, e.g. diagonals: ('d', r, k) from (r, k-1) to (r+1, k)
+        segs.append((key, (X(key[2] - 1), Y(key[1]), X(key[2]), Y(key[1] + 1))))
     for key, (xa, ya, xb, yb) in segs:
-        f.line(xa, ya, xb, yb, "st")
+        f.line(xa, ya, xb, yb, "st", dash=key[0] == "d")
     for key, (xa, ya, xb, yb) in segs:
         if key in ink_edges:
             f.line(xa, ya, xb, yb, "ink")
@@ -91,7 +93,7 @@ def planar(f: Fig, C: int, R: int, x0: float, y0: float, step: float, errors=(),
         for c in range(C):
             f.text(X(c), Y(-0.6), str(c), "lbl small")
         for r in range(R):
-            f.text(X(-1) - 10, Y(r) + 4, str(r), "lbl small", anchor="end")
+            f.text(X(-1) - 10, Y(r) + 4, str(r + row0), "lbl small", anchor="end")
 
 
 def path_edges(start, moves):
