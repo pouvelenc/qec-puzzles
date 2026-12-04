@@ -165,3 +165,70 @@ def day22_mirror() -> str:
     Y = lambda r: 40 + r * 56
     f.line(X(-0.35), Y(-0.35), X(5.35), Y(5.35), "acc", dash=True)
     return f.svg()
+
+
+# ---------------------------------------------------------------- day 23
+def _face(f: Fig, lit_cls="chk lit", labels=True):
+    off = {0: (0, -12), 1: (14, 5), 2: (0, 24), 3: (-14, 5)}
+    for k, (u, v) in enumerate(EDGES21):
+        (x1, y1), (x2, y2) = FACE[u], FACE[v]
+        f.line(x1, y1, x2, y2, "st")
+        if labels:
+            dx, dy = off[k]
+            f.sym((x1 + x2) / 2 + dx, (y1 + y2) / 2 + dy, "e", str(k), "lbl",
+                  anchor="start" if dx > 0 else ("end" if dx < 0 else "middle"))
+    for name, (x, y) in FACE.items():
+        f.square(x, y, 15, lit_cls if name in ("v0", "v2") else "chk")
+        if labels:
+            left, top = x < 170, y < 100
+            f.sym(x + (-16 if left else 16), y + (-10 if top else 22), "v", name[1], "lbl",
+                  anchor="end" if left else "start")
+
+
+def day23_trip() -> str:
+    f = Fig(330, 230, "The trip of the message that e0 sends to v0: through v0, e3, v3, e2, v2, e1 "
+                      "and v1, and back to e0.")
+    _face(f, lit_cls="chk lit-ink")
+    (x0, y0), (x1, y1) = FACE["v0"], FACE["v2"]
+    k = 20
+    a, b, c, d = x0 + k, y0 + k, x1 - k, y1 - k
+    mx, my = (x0 + x1) / 2, (y0 + y1) / 2
+    f.polyline([(mx, b), (a, b), (a, d), (c, d), (c, b), (mx + 14, b)], "acc")
+    for (xa, ya, xb, yb) in ((mx - 30, b, mx - 31, b), (a, my - 1, a, my), (mx + 30, d, mx + 31, d),
+                             (c, my + 1, c, my)):
+        f.arrow(xa, ya, xb, yb, "acc", head=8)
+    f.circle(mx, b, 3.5, "acc-fill")
+    f.sym(mx, b + 20, "x", "", "txt")
+    return f.svg()
+
+
+E0_NUDGED = [1.75, -2.25, -2.25, 1.25, 1.25, -2.75, -2.75, 0.75, 0.75, -3.25, -3.25, 0.25, 0.25,
+             -3.75, -3.75, -0.25, -0.25, -4.25, -4.25, -0.75]
+
+
+def day23_drift() -> str:
+    f = Fig(330, 240, "The marginal of e0 when its prior is lowered by 0.25. It still swings up and "
+                      "down by about 4, but the swing drifts down by 0.5 every four iterations "
+                      "(coloured line). From iteration 16 it stays below zero.")
+    P = Plot(f, 44, 24, 270, 160, (0.5, 20.5), (-5, 3))
+    P.axes([1, 4, 8, 12, 16, 20], [-4, -2, 0, 2], xlabel="iteration", ylabel="marginal of the first edge",
+           yfmt=lambda v: (MINUS + str(-v)) if v < 0 else str(v))
+    f.line(P.X(0.5), P.Y(0), P.X(20.5), P.Y(0), "grey", dash=True)
+    ts = list(range(1, 21))
+    P.curve(ts, E0_NUDGED, "st")
+    top = lambda t: 1.25 - 0.125 * (t - 4.5)
+    P.curve([1, 20], [top(1), top(20)], "acc")
+    for t, m in zip(ts, E0_NUDGED):
+        P.point(t, m, "dot", r=3)
+    return f.svg()
+
+
+# ---------------------------------------------------------------- day 24
+FACE24 = path_edges((1, 1), "RD") + path_edges((1, 1), "DR")
+
+
+def day24_solution() -> str:
+    f = Fig(340, 340, "Only a nudge to one of the four coloured edges, the edges of the face between "
+                      "the lit checks, breaks the tie.")
+    torus(f, 5, 44, 40, 56, focus=set(FACE24), lit={(1, 1), (2, 2)}, lit_cls="chk lit-ink")
+    return f.svg()

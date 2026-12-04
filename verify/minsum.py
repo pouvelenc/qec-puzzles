@@ -37,30 +37,36 @@ def minsum(H, lam, syndrome, max_iter=100, alpha=1.0, gamma=None, beta=1.0, marg
     g = None if gamma is None else np.broadcast_to(np.asarray(gamma, dtype=float), (N,))
     history = []
     dec = (marg <= 0).astype(np.uint8)
+    # edges grouped by check, padded to the largest check degree
+    deg = np.bincount(rows, minlength=M)
+    dc = int(deg.max())
+    slots = np.full((M, dc), -1)
+    for i in range(M):
+        e = np.flatnonzero(rows == i)
+        slots[i, :len(e)] = e
+    pad = slots < 0
+    flat = slots[~pad]                                  # edge ids in slot order (= edge order)
+    big = np.finfo(float).max
     t = 0
     for t in range(1, max_iter + 1):
-        # check update
+        # check update: sign from the others' sign bits, size from the smallest other size
+        vals = np.where(pad, big, v2c[np.where(pad, 0, slots)])
+        neg = np.signbit(vals) & ~pad
+        mags = np.abs(vals)
+        parity = (neg.sum(1) + s) % 2 == 1
+        out_neg = parity[:, None] ^ neg
+        min1 = mags.min(1, keepdims=True)
+        is_min = mags == min1
+        unique = is_min & (is_min.sum(1, keepdims=True) == 1)
+        min2 = np.where(is_min, big, mags).min(1, keepdims=True)
+        val = alpha * np.where(unique, min2, min1)
         c2v = np.empty(E)
-        for i in range(M):
-            idx = np.flatnonzero(rows == i)
-            vals = v2c[idx]
-            neg = np.signbit(vals)
-            mags = np.abs(vals)
-            for k, e in enumerate(idx):
-                others = np.arange(len(idx)) != k
-                sign_neg = (neg[others].sum() + s[i]) % 2 == 1
-                val = alpha * (mags[others].min() if others.any() else np.finfo(float).max)
-                c2v[e] = -val if sign_neg else val
-        # bias, variable update, damping
+        c2v[flat] = np.where(out_neg, -val, val)[~pad]
+        # bias, variable update
         Lam = lam if g is None else (1 - g) * lam + g * marg
-        new = np.empty(E)
-        newmarg = Lam.copy()
-        for j in range(N):
-            idx = np.flatnonzero(cols == j)
-            tot = c2v[idx].sum()
-            newmarg[j] = Lam[j] + tot
-            for e in idx:
-                new[e] = Lam[j] + tot - c2v[e]
+        tot = np.bincount(cols, weights=c2v, minlength=N)   # sequential sums, in edge order
+        newmarg = Lam + tot
+        new = Lam[cols] + tot[cols] - c2v
         v2c = (1 - beta) * v2c + beta * new if beta != 1.0 else new
         marg = newmarg
         dec = (marg <= 0).astype(np.uint8)

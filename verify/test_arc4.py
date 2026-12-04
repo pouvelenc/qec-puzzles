@@ -155,3 +155,82 @@ def test_day22():
         r = minsum(H, lam, s, max_iter=300, stop=False, record=True, **kw)
         assert all((h["decision"] == h["decision"][mirror]).all() for h in r["history"])
         assert not any(((H @ h["decision"]) % 2 == s).all() for h in r["history"])
+
+
+# ---------------------------------------------------------------- day 23
+def test_day23():
+    rng = np.random.default_rng(2)
+    for _ in range(5):                                  # the trip map is a shift by l0 + l1 - l2 - l3
+        lam = rng.uniform(1, 3, 4)
+        shift = lam[0] + lam[1] - lam[2] - lam[3]
+        r = minsum(FACE_H, lam, FACE_S, max_iter=24, stop=False, record=True)
+        rows, cols = r["edges"]
+        e0v0 = int(np.flatnonzero((rows == 0) & (cols == 0))[0])
+        e0v1 = int(np.flatnonzero((rows == 1) & (cols == 0))[0])
+        for k in (e0v0, e0v1):
+            x = [h["v2c"][k] for h in r["history"]]
+            assert np.allclose([x[t + 4] - x[t] for t in range(16)], shift)
+    lam = np.array([1.75, 2, 2, 2])
+    r = minsum(FACE_H, lam, FACE_S, max_iter=20, stop=False, record=True)
+    from figures.arc4 import E0_NUDGED
+    assert np.allclose([h["marginals"][0] for h in r["history"]], E0_NUDGED)
+    m = np.array([h["marginals"] for h in r["history"]])
+    assert np.allclose(m[4:, :2] - m[:-4, :2], -0.5) and np.allclose(m[4:, 2:] - m[:-4, 2:], 0.5)
+    valid = [((FACE_H @ h["decision"]) % 2 == FACE_S).all() for h in r["history"]]
+    assert valid.index(True) == 15 and all(valid[15:])
+    assert list(r["history"][15]["decision"]) == [1, 1, 0, 0]
+    its = {}
+    for k in range(1, 7):
+        eps = 2.0 ** -k
+        out = minsum(FACE_H, np.array([2 - eps, 2, 2, 2]), FACE_S, max_iter=1000)
+        assert out["success"] and list(out["decision"]) == [1, 1, 0, 0]
+        its[eps] = out["iterations"]
+    assert all(it == round(4 / eps) for eps, it in its.items())          # exactly 4 / eps
+
+
+# ---------------------------------------------------------------- day 24
+def test_day24():
+    L = 5
+    H = toric(L)
+    N = 2 * L * L
+    base = np.log(9.0)
+    s = np.zeros(L * L, dtype=int); s[[1 * L + 1, 2 * L + 2]] = 1
+    A = [2 * (1 * L + 1), 2 * (1 * L + 2) + 1]          # right from (1,1), down from (1,2)
+    B = [2 * (1 * L + 1) + 1, 2 * (2 * L + 1)]          # down from (1,1), right from (2,1)
+    face = A + B
+    # at the corners, off-face messages are positive and larger than both face messages
+    ref = minsum(H, np.full(N, base), s, max_iter=300, stop=False, record=True)
+    rows, cols = ref["edges"]
+    for h in ref["history"]:
+        for corner in (1 * L + 1, 1 * L + 2, 2 * L + 1, 2 * L + 2):
+            idx = np.flatnonzero(rows == corner)
+            fm = [abs(h["v2c"][k]) for k in idx if cols[k] in face]
+            om = [h["v2c"][k] for k in idx if cols[k] not in face]
+            assert min(om) > 0 and min(abs(x) for x in om) >= max(fm)
+    # the face marginals swing as on day 21
+    assert all(np.allclose(np.abs(h["marginals"][face]), base) for h in ref["history"])
+    for d in (0.25, 0.5, 1.0):
+        for sign in (-1, 1):
+            for e in range(N):
+                lam = np.full(N, base); lam[e] += sign * d
+                r = minsum(H, lam, s, max_iter=300)
+                if e not in face:
+                    assert not r["success"]
+                    continue
+                assert r["success"]
+                win = A if (e in A) == (sign < 0) else B
+                assert sorted(np.flatnonzero(r["decision"])) == sorted(win)
+                if d == 0.5:
+                    assert r["iterations"] == (9 if sign < 0 else 10)
+    # raising an off-face prior never changes a face marginal; lowering one reaches it for 20 edges
+    reach = {1: 0, -1: 0}
+    for sign in (1, -1):
+        for e in range(N):
+            if e in face:
+                continue
+            lam = np.full(N, base); lam[e] += sign * 0.5
+            r = minsum(H, lam, s, max_iter=60, stop=False, record=True)
+            hit = any(np.abs(a["marginals"][face] - b["marginals"][face]).max() > 1e-12
+                      for a, b in zip(r["history"], ref["history"]))
+            reach[sign] += hit
+    assert reach == {1: 0, -1: 20}
