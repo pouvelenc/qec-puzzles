@@ -90,7 +90,7 @@ class Plot:
             y, a, b = math.log10(y), math.log10(a), math.log10(b)
         return self.y0 + self.h - (y - a) / (b - a) * self.h
 
-    def axes(self, xticks, yticks, xlabel="", ylabel="", xfmt=str, yfmt=str):
+    def axes(self, xticks, yticks, xlabel="", ylabel="", xfmt=str, yfmt=str, italic=False):
         f = self.fig
         f.line(self.x0, self.y0 + self.h, self.x0 + self.w, self.y0 + self.h, "axis")
         f.line(self.x0, self.y0, self.x0, self.y0 + self.h, "axis")
@@ -103,9 +103,9 @@ class Plot:
             f.line(self.x0 - 4, y, self.x0, y, "axis")
             f.text(self.x0 - 7, y + 4, yfmt(t), "lbl small", anchor="end")
         if xlabel:
-            f.text(self.x0 + self.w, self.y0 + self.h + 34, xlabel, "lbl", anchor="end")
+            f.text(self.x0 + self.w, self.y0 + self.h + 34, xlabel, "lbl", anchor="end", italic=italic)
         if ylabel:  # horizontal, above the axis, as in the profile
-            f.text(self.x0 - 7, self.y0 - 12, ylabel, "lbl", anchor="start")
+            f.text(self.x0 - 7, self.y0 - 12, ylabel, "lbl", anchor="start", italic=italic)
 
     def curve(self, xs, ys, cls="ink"):
         self.fig.polyline([(self.X(x), self.Y(y)) for x, y in zip(xs, ys)], cls)

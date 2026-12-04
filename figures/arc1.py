@@ -11,18 +11,18 @@ S = 18             # check square side
 
 
 def chain(fig: Fig, n: int, y: float, lit=(), flipped=(), x0=12.0, labels=True,
-          lit_cls="chk lit", probs=None, quiet=()):
+          lit_cls="chk lit", probs=None, quiet=(), step=STEP, r=R, sq=S):
     """Draw n bits and n-1 checks in a row. Bits are circles, checks squares."""
-    xs = [x0 + i * STEP for i in range(n)]
+    xs = [x0 + i * step for i in range(n)]
     fig.line(xs[0], y, xs[-1], y, "st")
     for i in range(n - 1):
         cx = (xs[i] + xs[i + 1]) / 2
-        fig.square(cx, y, S, lit_cls if i in lit else "chk")
+        fig.square(cx, y, sq, lit_cls if i in lit else "chk")
         if labels:
             fig.sym(cx, y - 18, "s", str(i), "lbl")
     for i, x in enumerate(xs):
         cls = "bit on" if i in flipped else ("bit quiet" if i in quiet else "bit")
-        fig.circle(x, y, R, cls)
+        fig.circle(x, y, r, cls)
         if labels:
             fig.sym(x, y + 30, "b", str(i), "lbl")
         if probs:
