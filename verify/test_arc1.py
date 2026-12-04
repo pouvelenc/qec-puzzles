@@ -94,3 +94,20 @@ def test_day04():
     assert [round(fail(d, 0.2), 4) for d in (3, 5, 7)] == [0.104, 0.0579, 0.0333]
     # afterwards: Lambda = 2 at large d
     assert round((1 - 0.5**0.5) / 2, 3) == 0.146
+
+
+# ---------------------------------------------------------------- day 5
+def test_day05():
+    # residual of any two explanations of the same syndrome is 00000 or 11111
+    for s in np.unique(S5, axis=0):
+        ex = E5[(S5 == s).all(1)]
+        for a in ex:
+            for b in ex:
+                assert "".join(map(str, a ^ b)) in {"00000", "11111"}
+    # the minimum-weight choice maximises P(correct | s) for uniform p < 1/2
+    for p in (0.1, 0.3, 0.45):
+        pri = np.full(5, p)
+        for s in np.unique(S5, axis=0):
+            ex = E5[(S5 == s).all(1)]
+            light = ex[np.argmin(ex.sum(1))]
+            assert prob(light, pri) == max(prob(e, pri) for e in ex)

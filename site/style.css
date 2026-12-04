@@ -162,3 +162,4 @@ nav.pager {
 }
 nav.pager a { text-decoration: none; color: var(--muted); }
 nav.pager a:hover { color: var(--ink); }
+.fig .bit.on-acc { fill: var(--accent); stroke: var(--accent); }

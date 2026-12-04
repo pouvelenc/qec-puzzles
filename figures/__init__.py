@@ -7,4 +7,5 @@ FIGURES = {
     "day03-quiet": arc1.day03_quiet,
     "day03-lengths": arc1.day03_lengths,
     "day04-lambda": arc1.day04_lambda,
+    "day05-residual": arc1.day05_residual,
 }

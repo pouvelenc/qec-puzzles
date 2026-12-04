@@ -90,3 +90,18 @@ def day04_lambda() -> str:
     pl.point(0.5, 1, "dot acc-fill", r=5)
     f.text(pl.X(0.5) - 4, pl.Y(1) - 12, "threshold", "txt small", anchor="end")
     return f.svg()
+
+
+def day05_residual() -> str:
+    """True error, correction and residual for a failing case."""
+    f = Fig(12 + 4 * STEP + 12, 238,
+            "A true error 01110, the correction 10001 chosen by the decoder, and their sum 11111.")
+    rows = [("true error", {1, 2, 3}, {0, 3}), ("correction", {0, 4}, {0, 3}), ("residual", {0, 1, 2, 3, 4}, set())]
+    for k, (name, flipped, lit) in enumerate(rows):
+        y = 36 + k * 82
+        f.text(0, y - 24, name, "lbl", anchor="start")
+        xs = chain(f, 5, y, lit=lit, flipped=flipped if k < 2 else set(), lit_cls="chk lit-ink", labels=False)
+        if k == 2:
+            for x in xs:
+                f.circle(x, y, R, "bit on-acc")
+    return f.svg()
