@@ -6,6 +6,8 @@ import re
 import sys
 from pathlib import Path
 
+sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
+
 for path in map(Path, sys.argv[1:]):
     text = path.read_text()
     m = re.search(r"^## Check in bplab\n(.*)", text, re.S | re.M)

@@ -195,7 +195,7 @@ def puzzle_page(pz: Puzzle, prev: Puzzle | None, nxt: Puzzle | None) -> str:
         for i, h in enumerate(pz.hints))
     reveal += (f'<details class="solution"><summary>Show the solution</summary>'
                f'<div class="inner"><p class="label">Solution</p>{render(pz.solution)}</div></details>\n')
-    check = (f'<details class="check"><summary>Check it in bplab</summary>'
+    check = (f'<details class="check"><summary>Check it in code</summary>'
              f'<div class="inner">{render(pz.check)}</div></details>') if pz.check else ""
     main = f"""<div class="masthead"></div>
 <h1>{MD.renderInline(pz.title)}</h1>

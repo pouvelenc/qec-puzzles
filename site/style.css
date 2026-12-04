@@ -163,3 +163,7 @@ nav.pager {
 nav.pager a { text-decoration: none; color: var(--muted); }
 nav.pager a:hover { color: var(--ink); }
 .fig .bit.on-acc { fill: var(--accent); stroke: var(--accent); }
+.fig .face { fill: var(--faint); stroke: none; }
+.fig .chk.ghost { fill: var(--paper); stroke: var(--rule); stroke-width: 1; }
+.fig .bound { stroke: var(--dim); stroke-width: 3; fill: none; }
+.fig .cut { stroke: var(--ink); stroke-width: 1.2; fill: none; }
