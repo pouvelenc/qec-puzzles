@@ -1,0 +1,51 @@
+name: Publish puzzles
+
+on:
+  push:
+    branches: [main]
+  schedule:
+    - cron: "5 23 * * *"    # 00:05 in Stockholm (CET): the new day's puzzle
+    - cron: "17 4 * * *"    # 05:17 in Stockholm: a second try, as scheduled runs can be late
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+      - run: pip install -r requirements.txt
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+          cache: npm
+      - run: npm ci
+      - name: Check every stated answer
+        run: python -m pytest -q verify
+      - name: Build the puzzles released so far
+        run: python build.py --out _site
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: _site
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v4

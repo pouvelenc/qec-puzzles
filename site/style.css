@@ -1,0 +1,164 @@
+/* QEC puzzles: the Kann visual profile, translated to a phone page.
+   One typeface (Redaction), grey structure, one accent for the thing to look at. */
+
+@font-face { font-family: "Redaction"; src: url("fonts/Redaction-Regular.woff2") format("woff2");
+             font-weight: 400; font-style: normal; font-display: swap; }
+@font-face { font-family: "Redaction"; src: url("fonts/Redaction-Italic.woff2") format("woff2");
+             font-weight: 400; font-style: italic; font-display: swap; }
+@font-face { font-family: "Redaction"; src: url("fonts/Redaction-Bold.woff2") format("woff2");
+             font-weight: 700; font-style: normal; font-display: swap; }
+/* Greek and symbols in text come from STIX Two Text; maths from STIX Two Math. */
+@font-face { font-family: "STIX Two Text"; src: url("fonts/STIXTwoText-Regular.woff2") format("woff2");
+             font-weight: 400; font-style: normal; font-display: swap; }
+@font-face { font-family: "STIX Two Text"; src: url("fonts/STIXTwoText-Italic.woff2") format("woff2");
+             font-weight: 400; font-style: italic; font-display: swap; }
+@font-face { font-family: "STIX2"; src: url("fonts/STIXTwoMath-Regular.woff2") format("woff2");
+             font-display: swap; }
+@font-face { font-family: "Fira Mono"; src: url("fonts/FiraMono-Regular.woff2") format("woff2");
+             font-display: swap; }
+
+:root {
+  --ink: #1A1A1A;
+  --dark: #4D4D4D;
+  --muted: #6B6B6B;
+  --dim: #9E9E9E;
+  --rule: #BFBFBF;
+  --faint: #E8E8E8;
+  --accent: #D55E00;
+  --paper: #FFFFFF;
+  --text: "Redaction", "STIX Two Text", "STIX2", Georgia, serif;
+}
+
+html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
+body {
+  margin: 0;
+  background: var(--paper);
+  color: var(--ink);
+  font: 400 18px/1.5 var(--text);
+  font-kerning: normal;
+}
+@media (min-width: 700px) { body { font-size: 19px; } }
+
+main, header.top, nav.pager { max-width: 34rem; margin: 0 auto; padding-left: 20px; padding-right: 20px; }
+main { padding-bottom: 40px; }
+
+/* ------------------------------------------------------------ head */
+header.top {
+  display: flex; justify-content: space-between; gap: 1em;
+  padding-top: 18px; padding-bottom: 14px;
+  font-size: 0.78rem; color: var(--muted);
+}
+header.top a { text-decoration: none; color: var(--muted); }
+
+/* The masthead: a thick and a thin rule, once, at the head of the title. */
+.masthead {
+  border-top: 2px solid var(--ink);
+  border-bottom: 1px solid var(--ink);
+  height: 2px;
+  margin: 2px 0 26px;
+}
+
+h1 {
+  font-weight: 400;
+  font-size: 1.85rem;
+  line-height: 1.15;
+  margin: 0 0 0.55em;
+}
+h2 { font-weight: 400; font-size: 1.25rem; line-height: 1.25; margin: 1.8em 0 0.5em; }
+
+.standfirst { color: var(--muted); margin: 0 0 1.8em; }
+
+/* ------------------------------------------------------------ text */
+p, li { hyphens: auto; -webkit-hyphens: auto; overflow-wrap: break-word; }
+p { margin: 0 0 0.85em; }
+ol, ul { padding-left: 1.4em; margin: 0 0 0.9em; }
+li { margin-bottom: 0.45em; }
+li::marker { color: var(--muted); }
+em { font-style: italic; }
+strong { font-weight: 700; }
+
+a { color: inherit; text-decoration: underline; text-decoration-color: var(--rule);
+    text-decoration-thickness: 1px; text-underline-offset: 0.18em; }
+a:hover { text-decoration-color: var(--ink); }
+
+.label { color: var(--muted); font-size: 0.8rem; margin: 0 0 0.35em; }
+.muted { color: var(--muted); }
+
+table { border-collapse: collapse; margin: 0.6em 0 1.1em; font-variant-numeric: tabular-nums; }
+th, td { padding: 0.25em 0.9em 0.25em 0; text-align: left; font-weight: 400; }
+thead th { border-bottom: 1px solid var(--ink); }
+table { border-top: 2px solid var(--ink); border-bottom: 2px solid var(--ink); }
+
+code, pre { font-family: "Fira Mono", monospace; font-size: 0.8em; }
+pre { overflow-x: auto; margin: 0.4em 0 1em; padding: 0; line-height: 1.45; color: var(--dark); }
+
+/* ------------------------------------------------------------ maths */
+math { font-size: 1.04em; }
+.nb { white-space: nowrap; }
+.display { margin: 0.7em 0 1em; overflow-x: auto; overflow-y: hidden; }
+
+/* ------------------------------------------------------------ figures */
+figure.fig { margin: 1.3em 0 1.5em; }
+figure.fig svg { display: block; width: 100%; height: auto; max-width: 30rem; }
+figcaption { color: var(--muted); font-size: 0.82rem; line-height: 1.4; margin-top: 0.5em; }
+
+.fig text { font-family: var(--text); font-size: 15px; }
+.fig .lbl { fill: var(--muted); }
+.fig .txt { fill: var(--ink); }
+.fig .small { font-size: 12.5px; }
+.fig .sub { font-size: 70%; font-style: normal; }
+.fig .st { stroke: var(--rule); stroke-width: 1.5; fill: none; }
+.fig .axis { stroke: var(--muted); stroke-width: 1; fill: none; }
+.fig .ink { stroke: var(--ink); stroke-width: 1.5; fill: none; }
+.fig .grey { stroke: var(--dim); stroke-width: 1.5; fill: none; }
+.fig .err { stroke: var(--ink); stroke-width: 4; stroke-linecap: round; fill: none; }
+.fig .acc { stroke: var(--accent); stroke-width: 2; fill: none; }
+.fig .thick { stroke-width: 4; stroke-linecap: round; }
+.fig .bit { fill: var(--paper); stroke: var(--ink); stroke-width: 1.5; }
+.fig .bit.on { fill: var(--ink); }
+.fig .bit.quiet { stroke-dasharray: 3 2.6; }
+.fig .chk { fill: var(--paper); stroke: var(--muted); stroke-width: 1.5; }
+.fig .chk.lit { fill: var(--accent); stroke: var(--accent); }
+.fig .chk.lit-ink { fill: var(--ink); stroke: var(--ink); }
+.fig .dot { fill: var(--ink); stroke: none; }
+.fig .acc-fill { fill: var(--accent); stroke: none; }
+
+/* ------------------------------------------------------------ hints and solution
+   One thing at a time: each hint appears only after the one before it is opened,
+   the solution only after the last hint, and opened hints step back to grey
+   once a later one is open. No JavaScript. */
+.reveal { margin-top: 2.2em; border-top: 1px solid var(--rule); }
+details { border-bottom: 1px solid var(--rule); }
+summary {
+  list-style: none; cursor: pointer;
+  padding: 0.75em 0; color: var(--ink);
+  -webkit-tap-highlight-color: transparent;
+}
+summary::-webkit-details-marker { display: none; }
+summary::before { content: "+"; display: inline-block; width: 1.2em; color: var(--muted); }
+details[open] > summary { display: none; }
+details .inner { padding: 0.9em 0 0.3em; }
+.reveal details:not([open]) ~ details { display: none; }
+.reveal details[open]:has(~ details[open]) .inner { color: var(--muted); }
+
+.afterwards { margin-top: 2.2em; }
+.check { margin-top: 1.4em; border-top: 1px solid var(--rule); }
+
+/* ------------------------------------------------------------ index */
+.today { margin: 0 0 2.2em; }
+.today-title { font-size: 1.35rem; line-height: 1.25; margin-bottom: 0.3em; }
+.today-title a { color: var(--accent); text-decoration-color: var(--accent); }
+.today .muted { font-size: 0.9rem; }
+ol.days { list-style: none; padding: 0; margin: 0 0 1em; }
+ol.days li { display: flex; gap: 0.75em; margin: 0; padding: 0.28em 0; }
+ol.days .n { flex: 0 0 1.4em; text-align: right; color: var(--muted); font-variant-numeric: tabular-nums; }
+.upcoming { color: var(--muted); font-size: 0.9rem; margin-top: 1.6em; }
+
+/* ------------------------------------------------------------ pager */
+nav.pager {
+  display: flex; justify-content: space-between; gap: 1em;
+  padding-top: 14px; padding-bottom: 36px;
+  border-top: 1px solid var(--rule); font-size: 0.9rem;
+}
+nav.pager a { text-decoration: none; color: var(--muted); }
+nav.pager a:hover { color: var(--ink); }
