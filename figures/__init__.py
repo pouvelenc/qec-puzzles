@@ -1,5 +1,5 @@
 """Registry of figures: the name used in "@figure name" -> a function returning SVG."""
-from . import arc1, arc2, arc3, arc4
+from . import arc1, arc2, arc3, arc4, arc5
 
 
 def _collect(*modules):
@@ -11,4 +11,4 @@ def _collect(*modules):
     return out
 
 
-FIGURES = _collect(arc1, arc2, arc3, arc4)
+FIGURES = _collect(arc1, arc2, arc3, arc4, arc5)
