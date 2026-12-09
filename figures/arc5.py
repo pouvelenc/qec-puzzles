@@ -53,13 +53,13 @@ def _triangle_graph(f: Fig, lit_cls="chk lit"):
 def day25_triangle() -> str:
     f = Fig(330, 270, "A triangle of three loop bits x0, x1, x2 with prior 1, and three checks c0, c1, "
                       "c2 between them. Each check also watches one outside bit u0, u1 or u2, with prior 5. "
-                      "Check c0 is lit.")
+                      "Check c0 is unsatisfied.")
     _triangle_graph(f)
     return f.svg()
 
 
 def day25_cobweb() -> str:
-    f = Fig(300, 280, "The trip map f(x) = 3 minus x, with the diagonal. Starting from x = 1, the cobweb "
+    f = Fig(300, 280, "The return map f(x) = 3 minus x, with the diagonal. Starting from x = 1, the cobweb "
                       "path (coloured) goes to 2, back to 1, and so on, circling the fixed point 1.5.")
     P = Plot(f, 44, 24, 220, 200, (0, 3), (0, 3))
     P.axes([0, 1, 1.5, 2, 3], [0, 1, 1.5, 2, 3], xlabel="x", ylabel="f(x)", italic=True, xfmt=lambda v: f"{v:g}",
@@ -73,12 +73,12 @@ def day25_cobweb() -> str:
     return f.svg()
 
 
-# ---------------------------------------------------------------- day 26: discounted lengths
+# ---------------------------------------------------------------- day 26: discounted weights
 def day26_discount() -> str:
     a = 0.75
-    f = Fig(330, 190, "Bar heights: the length 2 of each bit, discounted by 0.75 per step of distance from "
-                      "b0. The four bits of the left explanation add up to 5.47, the five of the right "
-                      "explanation (coloured) to only 1.93.")
+    f = Fig(330, 190, "Bar heights: the weight 2 of each bit, discounted by 0.75 per step of distance from "
+                      "b0. The four bits of the left consistent error add up to 5.47, the five of the right "
+                      "one (coloured) to only 1.93.")
     x0, step, base, scale = 22, 36, 120, 38
     for k in range(9):
         h = 2 * a ** k
@@ -179,7 +179,7 @@ DRR = path_edges((1, 1), "DRR")
 
 
 def day31_solution() -> str:
-    f = Fig(340, 340, "The three lightest explanations of checks (1, 1) and (2, 3): right-right-down, "
+    f = Fig(340, 340, "The three minimum-weight errors consistent with checks (1, 1) and (2, 3): right-right-down, "
                       "right-down-right and down-right-right, seven edges in all. The edge from (1, 2) "
                       "downwards, used only by right-down-right, is coloured.")
     torus(f, 5, 44, 40, 56, errors=set(RRD) | set(DRR), focus=set(RDR) - set(RRD) - set(DRR),

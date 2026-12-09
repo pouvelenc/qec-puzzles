@@ -125,13 +125,13 @@ def day06_error() -> str:
 
 
 def day06_lit() -> str:
-    f = Fig(340, 340, "The same torus with checks (1, 1) and (3, 3) lit.")
+    f = Fig(340, 340, "The same torus with checks (1, 1) and (3, 3) unsatisfied.")
     torus(f, 5, 44, 40, 56, lit={(1, 1), (3, 3)})
     return f.svg()
 
 
 def day06_solution() -> str:
-    f = Fig(340, 340, "The error and the six checks it lights.")
+    f = Fig(340, 340, "The error and the six checks it leaves unsatisfied.")
     lit = {(0, 4), (1, 0), (2, 1), (2, 2), (2, 3), (3, 2)}
     torus(f, 5, 44, 40, 56, errors=set(T_SHAPE + WRAP), lit=lit)
     return f.svg()
@@ -143,14 +143,14 @@ PATH_B = path_edges((1, 1), "DDRR")
 
 
 def day07_loop() -> str:
-    f = Fig(340, 340, "Two explanations of checks (1, 1) and (3, 3): right-right-down-down and "
+    f = Fig(340, 340, "Two minimum-weight errors consistent with checks (1, 1) and (3, 3): right-right-down-down and "
                       "down-down-right-right. Together they form a closed loop.")
     torus(f, 5, 44, 40, 56, errors=set(PATH_A) | set(PATH_B), lit={(1, 1), (3, 3)}, lit_cls="chk lit-ink")
     return f.svg()
 
 
 def day07_faces() -> str:
-    f = Fig(340, 340, "The loop is the boundary of the four shaded faces.")
+    f = Fig(340, 340, "The loop is the boundary of the four shaded plaquettes.")
     torus(f, 5, 44, 40, 56, focus=set(PATH_A) | set(PATH_B), faces={(1, 1), (1, 2), (2, 1), (2, 2)})
     return f.svg()
 
@@ -167,22 +167,22 @@ def day08_loop() -> str:
 
 
 def day08_cut() -> str:
-    f = Fig(340, 340, "The dashed line crosses the five edges between columns 0 and 1. The face "
-                      "loop crosses it twice; the long loop crosses it once.")
+    f = Fig(340, 340, "The dashed line crosses the five edges between columns 0 and 1. The "
+                      "plaquette crosses it twice; the long loop crosses it once.")
     torus(f, 5, 44, 40, 56, focus=set(LOOP_H), errors=set(path_edges((0, 0), "RDLU")), cut=0)
     return f.svg()
 
 
 # ---------------------------------------------------------------- day 9
 def day09_lit() -> str:
-    f = Fig(250, 250, "A 3 by 3 torus with checks (0, 0) and (0, 1) lit.")
+    f = Fig(250, 250, "A 3 by 3 torus with checks (0, 0) and (0, 1) unsatisfied.")
     torus(f, 3, 44, 44, 62, lit={(0, 0), (0, 1)})
     return f.svg()
 
 
 def day09_classes() -> str:
-    """Small multiples: one lightest explanation per class."""
-    f = Fig(344, 360, "One lightest explanation in each class: weights 1, 2, 4 and 5.")
+    """Small multiples: one minimum-weight error per logical class."""
+    f = Fig(344, 360, "One minimum-weight error in each logical class: weights 1, 2, 4 and 5.")
     panels = [
         ("weight 1", [("h", 0, 0)]),
         ("weight 2", [("h", 0, 1), ("h", 0, 2)]),                          # the long way round
@@ -199,15 +199,15 @@ def day09_classes() -> str:
 
 # ---------------------------------------------------------------- day 10
 def day10_lit() -> str:
-    f = Fig(300, 300, "A planar code with 5 rows of 4 checks. Check (2, 1) is lit. The grey "
+    f = Fig(300, 300, "A planar code with 5 rows of 4 checks. Check (2, 1) is unsatisfied. The grey "
                       "vertical lines on the left and right are the boundaries.")
     planar(f, 4, 5, 76, 44, 52, lit={(2, 1)})
     return f.svg()
 
 
 def day10_solution() -> str:
-    f = Fig(300, 300, "The lightest explanation of the lit check (coloured) and one invisible "
-                      "string that changes the stored state (black).")
+    f = Fig(300, 300, "The minimum-weight error consistent with the unsatisfied check (coloured) and one undetectable "
+                      "string that changes the logical state (black).")
     planar(f, 4, 5, 76, 44, 52, lit={(2, 1)}, lit_cls="chk lit-ink",
            focus={("h", 2, 0), ("h", 2, 1)}, errors={("h", 4, k) for k in range(5)})
     return f.svg()
@@ -215,7 +215,7 @@ def day10_solution() -> str:
 
 # ---------------------------------------------------------------- day 11
 def day11_lit() -> str:
-    f = Fig(330, 290, "A planar code with 7 rows of 6 checks. Checks (1, 2) and (4, 4) are lit.")
+    f = Fig(330, 290, "A planar code with 7 rows of 6 checks. Checks (1, 2) and (4, 4) are unsatisfied.")
     planar(f, 6, 7, 64, 28, 40, lit={(1, 2), (4, 4)})
     return f.svg()
 
@@ -228,8 +228,8 @@ def day11_solution() -> str:
     for r in range(1, 4):
         for c in range(2, 5):
             rect.add(("v", r, c))
-    f = Fig(330, 290, "The single lightest explanation that ends on the boundaries (coloured), and "
-                      "the rectangle of edges that the ten lightest paths between the checks run through.")
+    f = Fig(330, 290, "The single minimum-weight error that ends on the boundaries (coloured), and "
+                      "the rectangle of edges that the ten minimum-weight paths between the checks run through.")
     planar(f, 6, 7, 64, 28, 40, lit={(1, 2), (4, 4)}, lit_cls="chk lit-ink", ink_edges=rect,
            focus={("h", 1, 0), ("h", 1, 1), ("h", 1, 2), ("h", 4, 5), ("h", 4, 6)})
     return f.svg()

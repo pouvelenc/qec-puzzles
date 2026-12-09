@@ -16,7 +16,7 @@ def _spacetime(f, R, lit=(), lit_cls="chk lit", **kw):
 
 # ---------------------------------------------------------------- day 13
 def day13_solution() -> str:
-    f = Fig(300, 304, "Detectors in rounds 1 to 5. The misread is a vertical edge, the bit flip a "
+    f = Fig(300, 304, "Detectors in rounds 1 to 5. The measurement error is a vertical edge, the bit flip a "
                       "horizontal one.")
     _spacetime(f, 5, lit={(1, 1), (2, 1), (3, 2), (3, 3)}, lit_cls="chk lit-ink",
                focus={("v", 1, 1), ("h", 3, 3)})
@@ -26,7 +26,7 @@ def day13_solution() -> str:
 # ---------------------------------------------------------------- day 14
 def day14_lit() -> str:
     f = Fig(300, 394, "Seven rounds of detectors. The detectors of check 1 in round 2 and of check 3 "
-                      "in round 5 are lit.")
+                      "in round 5 have detection events.")
     _spacetime(f, 7, lit={(1, 1), (4, 3)})
     return f.svg()
 
@@ -39,8 +39,8 @@ def day14_solution() -> str:
     for r in range(1, 4):
         for c in (1, 2, 3):
             rect.add(("v", r, c))
-    f = Fig(300, 394, "The boundary explanation, three bit flips (coloured), and the rectangle of "
-                      "ten joining explanations, two bit flips and three misreads each.")
+    f = Fig(300, 394, "The boundary error, three bit flips (coloured), and the rectangle of "
+                      "ten joining errors, two bit flips and three measurement errors each.")
     _spacetime(f, 7, lit={(1, 1), (4, 3)}, lit_cls="chk lit-ink", ink_edges=rect,
                focus={("h", 1, 0), ("h", 1, 1), ("h", 4, 4)})
     return f.svg()
@@ -66,8 +66,8 @@ def day15_schedule() -> str:
 
 def day15_solution() -> str:
     diags = {("d", r, k) for r in range(6) for k in range(1, 4)}
-    f = Fig(300, 394, "The spacetime graph with the new diagonal edges (dashed). The lightest "
-                      "explanation of the lit detectors is two diagonals.")
+    f = Fig(300, 394, "The spacetime graph with the new diagonal edges (dashed). The minimum-weight "
+                      "error joining the two detection events is two diagonals.")
     _spacetime(f, 7, lit={(2, 0), (4, 2)}, lit_cls="chk lit-ink", dashed_extra=diags,
                focus={("d", 2, 1), ("d", 3, 2)})
     return f.svg()
@@ -106,7 +106,7 @@ def day16_triangle() -> str:
 
 
 def day16_solution() -> str:
-    f = Fig(340, 300, "All three checks lit. The centre bit alone explains them (coloured); "
-                      "a midpoint and the opposite corner explain them too (black).")
+    f = Fig(340, 300, "All three checks unsatisfied. The centre bit alone is consistent with this syndrome (coloured); "
+                      "so is a midpoint with the opposite corner (black).")
     _triangle(f, on={"ab", "c"}, acc={"o"})
     return f.svg()

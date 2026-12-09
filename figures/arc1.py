@@ -31,14 +31,14 @@ def chain(fig: Fig, n: int, y: float, lit=(), flipped=(), x0=12.0, labels=True,
 
 
 def day01_row() -> str:
-    f = Fig(12 + 4 * STEP + 12, 70, "Five bits in a row with four checks between them; checks 0 and 3 are lit.")
+    f = Fig(12 + 4 * STEP + 12, 70, "Five bits in a row with four checks between them; checks 0 and 3 are unsatisfied.")
     chain(f, 5, 28, lit={0, 3})
     return f.svg()
 
 
 def day02_pair() -> str:
     f = Fig(12 + 4 * STEP + 12, 150,
-            "The two explanations of syndrome 1001: bits 1, 2 and 3 flipped, or bits 0 and 4 flipped.")
+            "The two errors consistent with syndrome 1001: bits 1, 2 and 3 flipped, or bits 0 and 4 flipped.")
     chain(f, 5, 28, lit={0, 3}, flipped={1, 2, 3}, lit_cls="chk lit-ink")
     chain(f, 5, 110, lit={0, 3}, flipped={0, 4}, lit_cls="chk lit-ink")
     return f.svg()
@@ -46,7 +46,7 @@ def day02_pair() -> str:
 
 def day03_quiet() -> str:
     f = Fig(12 + 4 * STEP + 12, 92,
-            "Five bits; bits 2 and 3 flip with probability q, the others with p. Checks 1 and 3 are lit.")
+            "Five bits; bits 2 and 3 flip with probability q, the others with p. Checks 1 and 3 are unsatisfied.")
     chain(f, 5, 28, lit={1, 3}, probs=["p", "p", "q", "q", "p"], quiet={2, 3})
     return f.svg()
 
@@ -72,7 +72,7 @@ def day03_lengths() -> str:
         f.text((xs[j] + xs[j + 1]) / 2, y + 28, f"{w[j]:.1f}", "lbl small")
     for i in range(4):
         f.square(xs[i + 1], y, 13, "chk lit-ink" if i in (1, 3) else "chk")
-    f.text(174, y + 52, "length of each bit", "lbl small")
+    f.text(174, y + 52, "weight of each bit", "lbl small")
     return f.svg()
 
 

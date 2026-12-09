@@ -132,9 +132,10 @@ def planar(C: int, R: int):
 
 
 def planar_enumerator(C: int, R: int, lit: set) -> np.ndarray:
-    """Exact weight enumerator of every explanation of a syndrome, split by class.
+    """Exact weight enumerator of the errors consistent with a syndrome, split by logical class.
 
-    Returns A with A[k, a, b] = number of explanations in class k (observable parity)
+    `lit` is the set of unsatisfied checks (r, c).
+    Returns A with A[k, a, b] = number of consistent errors in logical class k (observable parity)
     that use a horizontal and b vertical edges. A transfer matrix over rows: the state
     is the set of vertical edges leaving the current row downwards.
     """
@@ -183,8 +184,8 @@ def repetition_rounds(n: int, rounds: int, flips=(), misreads=(), mid_flips=()):
     Each round, check i is measured with an ancilla that first reads bit i (step A)
     and then bit i+1 (step B). flips: (t, j) flips bit j just before round t;
     mid_flips: (t, j) flips bit j between steps A and B of round t; misreads: (t, i)
-    flips the reported outcome of check i in round t. A final perfect round, computed
-    from the data, closes the experiment. Returns the set of lit detectors (t, i),
+    is a measurement error that flips the reported outcome of check i in round t. A final perfect round, computed
+    from the data, closes the experiment. Returns the set of detection events (t, i),
     where detector (t, i) compares round t with round t-1 (round 0 is all zero).
     """
     b = np.zeros(n, dtype=np.uint8)

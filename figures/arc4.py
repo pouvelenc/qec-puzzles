@@ -35,21 +35,21 @@ def _check4(f: Fig, values, lit_cls="chk lit", focus=None, plus=False):
 
 
 def day18_check() -> str:
-    f = Fig(340, 160, "A lit check s on four bits. The bits have sent it 2.0, 0.5, 3.0 and 1.0.")
+    f = Fig(340, 160, "An unsatisfied check s on four bits. The bits have sent it 2.0, 0.5, 3.0 and 1.0.")
     _check4(f, [2.0, 0.5, 3.0, 1.0])
     return f.svg()
 
 
 def day18_solution() -> str:
-    f = Fig(340, 160, "The messages the lit check sends back in part 1: minus 0.5, minus 1.0, minus 0.5 "
-                      "and minus 0.5. The line to bit 1, the weakest link, is coloured.")
+    f = Fig(340, 160, "The messages the unsatisfied check sends back in part 1: minus 0.5, minus 1.0, minus 0.5 "
+                      "and minus 0.5. The edge to bit 1, the bit with the smallest magnitude, is coloured.")
     _check4(f, [-0.5, -1.0, -0.5, -0.5], lit_cls="chk lit-ink", focus=1)
     return f.svg()
 
 
 # ---------------------------------------------------------------- day 19
 def day19_row() -> str:
-    f = Fig(300, 100, "Three bits in a row with priors 1.5, 2.5 and 2.0. Check s0 is lit.")
+    f = Fig(300, 100, "Three bits in a row with priors 1.5, 2.5 and 2.0. Check s0 is unsatisfied.")
     xs = chain(f, 3, 30, lit={0}, x0=74)
     f.text(0, 30 + 56, "prior", "lbl small", anchor="start")
     for x, lam in zip(xs, [1.5, 2.5, 2.0]):
@@ -70,20 +70,20 @@ def day19_echo() -> str:
         P.point(t, m, "acc-fill")
         P.point(t, 4, "dot")
     f.text(P.X(6) + 2, P.Y(4) - 10, "extrinsic", "lbl small", anchor="end")
-    f.text(P.X(5) - 8, P.Y(12.6), "echo", "lbl small", anchor="end")
+    f.text(P.X(5) - 8, P.Y(12.6), "whole marginal", "lbl small", anchor="end")
     return f.svg()
 
 
 # ---------------------------------------------------------------- day 20
 def day20_row() -> str:
-    f = Fig(330, 70, "Nine bits in a row with eight checks between them. Only check s3 is lit.")
+    f = Fig(330, 70, "Nine bits in a row with eight checks between them. Only check s3 is unsatisfied.")
     chain(f, 9, 28, lit={3}, x0=10, step=38.5, r=7.5, sq=11)
     return f.svg()
 
 
 def day20_marginal() -> str:
     f = Fig(330, 220, "BP's marginal of the first bit after each iteration: 4, 6, 8, 6, 4, 2, 0 and "
-                      "minus 2. It turns at iteration 4, when the news of the lit check arrives, "
+                      "minus 2. It turns at iteration 4, when the unsatisfied check enters its computation tree, "
                       "and is negative from iteration 8.")
     P = Plot(f, 44, 24, 270, 150, (0.5, 8.5), (-3, 9))
     P.axes(range(1, 9), [-2, 0, 2, 4, 6, 8], xlabel="iteration", ylabel="marginal of the first bit",
@@ -103,8 +103,8 @@ EDGES21 = [("v0", "v1"), ("v1", "v2"), ("v2", "v3"), ("v3", "v0")]
 
 
 def day21_face() -> str:
-    f = Fig(330, 230, "One face cut out of the lattice: four edges e0 to e3 between four corner "
-                      "checks v0 to v3. Opposite corners v0 and v2 are lit.")
+    f = Fig(330, 230, "One plaquette cut out of the lattice: four edges e0 to e3 between four corner "
+                      "checks v0 to v3. Opposite corners v0 and v2 are unsatisfied.")
     off = {0: (0, -12), 1: (14, 5), 2: (0, 24), 3: (-14, 5)}
     for k, (u, v) in enumerate(EDGES21):
         (x1, y1), (x2, y2) = FACE[u], FACE[v]
@@ -152,14 +152,14 @@ PATH_DR = path_edges((1, 1), "DR")
 
 
 def day22_lit() -> str:
-    f = Fig(340, 340, "The 5 by 5 torus with checks (1, 1) and (2, 2) lit, at opposite corners of one face.")
+    f = Fig(340, 340, "The 5 by 5 torus with checks (1, 1) and (2, 2) unsatisfied, at opposite corners of one plaquette.")
     torus(f, 5, 44, 40, 56, lit={(1, 1), (2, 2)})
     return f.svg()
 
 
 def day22_mirror() -> str:
-    f = Fig(340, 340, "The reflection in the diagonal (dashed) keeps both lit checks in place and "
-                      "swaps the two lightest explanations.")
+    f = Fig(340, 340, "The reflection in the diagonal (dashed) keeps both unsatisfied checks in place and "
+                      "swaps the two minimum-weight errors.")
     torus(f, 5, 44, 40, 56, errors=set(PATH_RD) | set(PATH_DR), lit={(1, 1), (2, 2)}, lit_cls="chk lit-ink")
     X = lambda c: 44 + c * 56
     Y = lambda r: 40 + r * 56
@@ -186,7 +186,7 @@ def _face(f: Fig, lit_cls="chk lit", labels=True):
 
 
 def day23_trip() -> str:
-    f = Fig(330, 230, "The trip of the message that e0 sends to v0: through v0, e3, v3, e2, v2, e1 "
+    f = Fig(330, 230, "The path of the message that e0 sends to v0: through v0, e3, v3, e2, v2, e1 "
                       "and v1, and back to e0.")
     _face(f, lit_cls="chk lit-ink")
     (x0, y0), (x1, y1) = FACE["v0"], FACE["v2"]
@@ -207,8 +207,8 @@ E0_NUDGED = [1.75, -2.25, -2.25, 1.25, 1.25, -2.75, -2.75, 0.75, 0.75, -3.25, -3
 
 
 def day23_drift() -> str:
-    f = Fig(330, 240, "The marginal of e0 when its prior is lowered by 0.25. It still swings up and "
-                      "down by about 4, but the swing drifts down by 0.5 every four iterations "
+    f = Fig(330, 240, "The marginal of e0 when its prior is lowered by 0.25. It still oscillates up and "
+                      "down by about 4, but the oscillation drifts down by 0.5 every four iterations "
                       "(coloured line). From iteration 16 it stays below zero.")
     P = Plot(f, 44, 24, 270, 160, (0.5, 20.5), (-5, 3))
     P.axes([1, 4, 8, 12, 16, 20], [-4, -2, 0, 2], xlabel="iteration", ylabel="marginal of the first edge",
@@ -228,7 +228,7 @@ FACE24 = path_edges((1, 1), "RD") + path_edges((1, 1), "DR")
 
 
 def day24_solution() -> str:
-    f = Fig(340, 340, "Only a nudge to one of the four coloured edges, the edges of the face between "
-                      "the lit checks, breaks the tie.")
+    f = Fig(340, 340, "Only a change to the prior of one of the four coloured edges, the edges of the plaquette between "
+                      "the unsatisfied checks, breaks the tie.")
     torus(f, 5, 44, 40, 56, focus=set(FACE24), lit={(1, 1), (2, 2)}, lit_cls="chk lit-ink")
     return f.svg()
